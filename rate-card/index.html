@@ -83,7 +83,7 @@ section.block{padding-block:48px 8px}
 .qlist{margin:14px 0 4px;padding:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:6px}
 .qlist li{display:flex;justify-content:space-between;gap:10px}
 .qlist li span:first-child{min-width:0;overflow-wrap:anywhere}
-.quote .btn{width:100%;margin-top:16px;background:#FFFFFF;color:#120E2C}
+.quote .btn{width:100%;margin-top:16px;background:#FFFFFF;color:#120E2C;text-decoration:none;box-sizing:border-box}
 .quote .btn:hover{background:#EDE9FB}
 .quote .btn.ghost{background:transparent;color:var(--quote-ink);border:1px solid var(--quote-line);margin-top:8px}
 .toast{font-size:13px;color:var(--quote-ink);min-height:18px;margin-top:8px}
@@ -173,10 +173,11 @@ td.role{color:var(--ink);font-weight:500}
           <div class="qrow"><span>Weekly cost</span><b class="num" id="qWeek"></b></div>
           <div class="qrow" style="align-items:baseline"><span>Monthly cost</span><span class="big num" id="qMonth"></span></div>
           <div class="qrow" style="border-bottom:0"><span id="qTotLbl">Project total</span><b class="num" id="qTotal"></b></div>
-          <button type="button" class="btn" id="copyQuote">Copy quote summary</button>
+          <a class="btn" id="discussTeam" href="https://purplease.com/discuss-your-project/#form">Discuss this team with us</a>
+          <button type="button" class="btn ghost" id="copyQuote">Copy quote summary</button>
           <button type="button" class="btn ghost" id="resetExample">Start again with the example team</button>
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
-          <p class="small">Email the summary to <b>info@purplease.com</b>. We'll confirm availability and send a formal quote within two business days. Prices exclude any local taxes.</p>
+          <p class="small">“Discuss this team” opens our project form with your team already filled in. Or copy the summary and email it to <b>info@purplease.com</b>. Prices exclude any local taxes.</p>
         </aside>
       </div>
     </section>
@@ -291,6 +292,9 @@ function renderQuote(){
   $('#qTotLbl').textContent = `Project total (${st.months} ${mo})`;
   $('#qTotal').textContent = money(t.total);
   $('#copyQuote').disabled = !st.team.length;
+  const q = new URLSearchParams({ 'your-company': st.company, 'your-email': st.contact, 'your-project': st.project, 'your-service': 'Hire developers', 'your-budget': 'Monthly team', 'your-message': st.team.length ? quoteText() : '' });
+  [...q.keys()].forEach(k => { if (!q.get(k)) q.delete(k); });
+  $('#discussTeam').href = 'https://purplease.com/discuss-your-project/?' + q.toString() + '#form';
 }
 
 function renderForm(){
